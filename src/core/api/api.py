@@ -1,5 +1,4 @@
-from json import JSONDecoder
-from json import JSONEncoder
+from json import JSONDecoder, JSONEncoder
 import requests
 from audioop import error
 from data.register import RegisterReq
@@ -16,7 +15,7 @@ def register(name: str, webhook_url: str, webhook_secret: str, payout_method: st
         sweep_wallet_tron= sweep_wallet_tron
     )
     print(registerResq)
-    jsonBody = JSONEncoder(registerResq)
+    jsonBody = JSONEncoder().encode(registerResq.__fromJson__)
 
     try: 
         response = requests.get(
